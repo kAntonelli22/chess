@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://bal852vfcmlvl"]
+
+[ext_resource type="Script" uid="uid://cq8712avsdsk6" path="res://main/cell.gd" id="1_1x0to"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uinxq"]
+resource_local_to_scene = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qm45h"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xkukx"]
+albedo_color = Color(0.807843, 0, 1, 1)
+
+[node name="Cell" type="Node3D"]
+script = ExtResource("1_1x0to")
+
+[node name="Tile" type="CSGBox3D" parent="."]
+size = Vector3(1, 0.1, 1)
+material = SubResource("StandardMaterial3D_uinxq")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_qm45h")
+
+[node name="Dot" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+visible = false
+radius = 0.3
+height = 0.05
+material = SubResource("StandardMaterial3D_xkukx")
+
+[node name="DebugLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.160503, 0)
+visible = false
+billboard = 1
+texture_filter = 2
+outline_modulate = Color(0.592157, 0, 1, 1)
+text = "Cell"
+
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

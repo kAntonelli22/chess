@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bogy3uhlffg7q"]
+
+[ext_resource type="Script" uid="uid://bfmll24c8acq7" path="res://test.gd" id="1_8uh7m"]
+[ext_resource type="PackedScene" uid="uid://cqsn8nub1dddg" path="res://main/board.tscn" id="1_37kl0"]
+
+[node name="Test" type="Node3D"]
+script = ExtResource("1_8uh7m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.707107, 0.353553, -0.612372, 0, 0.866025, 0.5, 0.707107, 0.353553, -0.612372, -2, 5, -2)
+
+[node name="Board" parent="." instance=ExtResource("1_37kl0")]

@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dda1l7yy0d0mc"]
+
+[ext_resource type="Script" uid="uid://jgqc1321y0hc" path="res://main/piece.gd" id="1_q5v86"]
+[ext_resource type="ArrayMesh" uid="uid://jnhbdggeov3f" path="res://main/meshes/Pawn.res" id="2_be1dp"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_be1dp"]
+
+[node name="Piece" type="Node3D"]
+script = ExtResource("1_q5v86")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+mesh = ExtResource("2_be1dp")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_be1dp")
+
+[node name="DebugLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+visible = false
+billboard = 1
+texture_filter = 2
+outline_modulate = Color(0.592157, 0, 1, 1)
+text = "Piece"
+
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]
