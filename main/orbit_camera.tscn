@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckasxabmk6tm2"]
+
+[ext_resource type="Script" uid="uid://c5ip3xnwutnxy" path="res://orbit_camera.gd" id="1_nmsn2"]
+
+[node name="OrbitCamera" type="Node3D"]
+script = ExtResource("1_nmsn2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Camera: "

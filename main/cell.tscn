@@ -34,6 +34,7 @@ material = SubResource("StandardMaterial3D_xkukx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.160503, 0)
 visible = false
 billboard = 1
+no_depth_test = true
 texture_filter = 2
 outline_modulate = Color(0.592157, 0, 1, 1)
 text = "Cell"

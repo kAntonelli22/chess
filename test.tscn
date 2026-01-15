@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bogy3uhlffg7q"]
+[gd_scene load_steps=4 format=3 uid="uid://bogy3uhlffg7q"]
 
 [ext_resource type="Script" uid="uid://bfmll24c8acq7" path="res://test.gd" id="1_8uh7m"]
 [ext_resource type="PackedScene" uid="uid://cqsn8nub1dddg" path="res://main/board.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://ckasxabmk6tm2" path="res://main/orbit_camera.tscn" id="2_6uqi0"]
 
 [node name="Test" type="Node3D"]
 script = ExtResource("1_8uh7m")
@@ -10,7 +11,11 @@ script = ExtResource("1_8uh7m")
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-0.707107, 0.353553, -0.612372, 0, 0.866025, 0.5, 0.707107, 0.353553, -0.612372, -2, 5, -2)
+[node name="OrbitCamera" parent="." instance=ExtResource("2_6uqi0")]
+cam_offset = 8.0
+initial_rotation = Vector3(-0.5, 4, 0)
+rotation_speed = 2.0
+vertical_bounds = Array[float]([-0.3, -1.0])
 
 [node name="Board" parent="." instance=ExtResource("1_37kl0")]
+dimensions = Array[int]([6, 8])

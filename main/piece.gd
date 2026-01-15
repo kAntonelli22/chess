@@ -3,7 +3,7 @@ class_name Piece
 
 @onready var debug_label: Label3D = $DebugLabel
 @onready var mesh: MeshInstance3D = $Mesh
-@onready var mesh_material: StandardMaterial3D = mesh.get_active_material(2)  # 0 - felt, 2 - piece
+@onready var mesh_material: StandardMaterial3D = mesh.get_active_material(2)
 
 var selected: bool = false
 var color: Color
@@ -31,8 +31,7 @@ func _on_area_3d_mouse_exited() -> void:
 
 func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
    if event.is_action_pressed("left_click"):
-      #Util.print(["clicked"], name)
-      get_viewport().set_input_as_handled()
+      #get_viewport().set_input_as_handled() # not necessary?
       SignalBus.emit_signal("piece_clicked", self)
 
 func move_function() -> Array[Cell]:
