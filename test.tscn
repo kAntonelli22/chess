@@ -15,7 +15,8 @@ shadow_enabled = true
 cam_offset = 8.0
 initial_rotation = Vector3(-0.5, 4, 0)
 rotation_speed = 2.0
+zoom_speed = 0.1
 vertical_bounds = Array[float]([-0.3, -1.0])
+zoom_bounds = Array[float]([6.0, 10.0])
 
 [node name="Board" parent="." instance=ExtResource("1_37kl0")]
-dimensions = Array[int]([6, 8])

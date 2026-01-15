@@ -20,6 +20,10 @@ func _on_cell_hovered(cell: Cell):
    active_piece = get_piece(cell)
 
 func _on_cell_clicked(cell: Cell):
+   if check_move(selected_piece, cell):
+      move_piece(selected_piece, cell)
+      select(selected_cell, selected_piece)
+      return
    select(selected_cell, selected_piece)
    selected_cell = cell
    selected_piece = get_piece(cell)
@@ -58,34 +62,38 @@ func get_piece(cell: Cell) -> Piece:
 func get_cell_at(pos: Vector3) -> Cell:
    if board.board_array.size() <= pos.x: return null
    if board.board_array[pos.x].size() <= pos.z: return null
+   Util.print(["get cell at pos: ", pos])
    return board.board_array[pos.x][pos.z]
 
-# moves the position of a piece on the game board <i>
+# moves the position of a piece on the game board
 func move_piece(piece: Piece, destination: Cell) -> void:
-   pass
+   piece.position = destination.position
 
-# checks if a piece can move to a destination cell <i>
+# checks if a piece can move to a destination cell
 func check_move(piece: Piece, destination: Cell) -> bool:
+   valid_moves = piece.move_function()
+   for cell in valid_moves:
+      if destination == cell:
+         return true
    return false
 
-# gets all valid moves a piece can make from a cell <i>
-func get_valid_moves(piece: Piece, cell: Cell) -> Array[Cell]:
-   return []
-
-
 # gets all unoccupied cells in the provided direction from the origin cell up to the max range
-func get_direction(origin: Cell, direction: Vector3, max_range: int) -> Array[Cell]:
+func get_direction(piece: Piece, origin: Cell, direction: Vector3, max_range: int) -> Array[Cell]:
    var cells: Array[Cell]
-   Util.print(["\nstart get_direction"])
-   var origin_vector: Vector3 = origin.position / BoardManager.board.cell_size
+   #Util.print(["start get_direction"])
+   var origin_vector: Vector3 = origin.position / board.cell_size
    var vector: Vector3 = origin_vector
-   for i in range(0, max_range - 1):
+   
+   for i in range(0, max_range):
       vector += direction
-      Util.print([vector])
-      var cell = BoardManager.get_cell_at(vector)
+      #Util.print([vector])
+      if vector.abs() != vector: break
+      var cell: Cell = get_cell_at(vector)
       if cell == null: break
+      var colliding_piece: Piece = get_piece(cell)
+      if colliding_piece != null and colliding_piece.team == piece.team: break
       Util.print([cell.name])
-      if BoardManager.get_piece(cell) == null: cells.append(cell)
-   #Util.print([cells])
-   Util.print(["end get_direction"])
+      cells.append(cell)
+      
+      if get_piece(cell) != null and not piece.custom_move_logic.get("pass_through"): break
    return cells

@@ -7,6 +7,9 @@ class_name Piece
 
 var selected: bool = false
 var color: Color
+var team: int
+
+var custom_move_logic: Dictionary[String, bool] = {}
 
 func _ready() -> void:
    name = "Piece " + str(get_tree().get_nodes_in_group("Pieces").size())
@@ -38,15 +41,18 @@ func move_function() -> Array[Cell]:
    var moves: Array[Cell] = []
    return moves
 
-# TODO finish move functions for each piece
+# TODO add special and directional moves to pawn
 
 class Pawn extends Piece:
    func _ready() -> void:
       super()
       mesh.mesh = Global.pawn
 
-   func move_function():
+   func move_function() -> Array[Cell]:
       var moves: Array[Cell] = []
+      var current_cell = BoardManager.get_cell(self)
+      
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, 1), 1))
       return moves
 
 class Knight extends Piece:
@@ -54,8 +60,19 @@ class Knight extends Piece:
       super()
       mesh.mesh = Global.knight
 
-   func move_function():
+   func move_function() -> Array[Cell]:
       var moves: Array[Cell] = []
+      var current_cell = BoardManager.get_cell(self)
+      
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(2, 0, 1), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(2, 0, -1), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-2, 0, 1), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-2, 0, -1), 1))
+      
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, 2), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, -2), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 2), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, -2), 1))
       return moves
 
 class Bishop extends Piece:
@@ -63,33 +80,50 @@ class Bishop extends Piece:
       super()
       mesh.mesh = Global.bishop
 
-   func move_function():
+   func move_function() -> Array[Cell]:
       var moves: Array[Cell] = []
+      var current_cell = BoardManager.get_cell(self)
+      
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, 1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, -1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, -1), 8))
       return moves
 
 class Rook extends Piece:
+   
    func _ready() -> void:
       super()
       mesh.mesh = Global.rook
 
-   func move_function():
+   func move_function() -> Array[Cell]:
       var moves: Array[Cell] = []
       var current_cell = BoardManager.get_cell(self)
       
-      # FIXME get direction loops around the board when passed negatives
-      #moves.append_array(BoardManager.get_direction(current_cell, Vector3(1, 0, 0), 8))
-      moves.append_array(BoardManager.get_direction(current_cell, Vector3(-1, 0, 0), 8))
-      #moves.append_array(BoardManager.get_direction(current_cell, Vector3(0, 0, 1), 8))
-      moves.append_array(BoardManager.get_direction(current_cell, Vector3(0, 0, -1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, 0), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 0), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, 1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, -1), 8))
       return moves
 
 class Queen extends Piece:
    func _ready() -> void:
       super()
       mesh.mesh = Global.queen
+      custom_move_logic = {"pass_through": true}
 
-   func move_function():
+   func move_function() -> Array[Cell]:
       var moves: Array[Cell] = []
+      var current_cell = BoardManager.get_cell(self)
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, 0), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 0), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, 1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, -1), 8))
+      
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, 1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, -1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 1), 8))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, -1), 8))
       return moves
 
 class King extends Piece:
@@ -97,6 +131,16 @@ class King extends Piece:
       super()
       mesh.mesh = Global.king
 
-   func move_function():
+   func move_function() -> Array[Cell]:
       var moves: Array[Cell] = []
+      var current_cell = BoardManager.get_cell(self)
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, 0), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 0), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, 1), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, -1), 1))
+      
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, 1), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, -1), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 1), 1))
+      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, -1), 1))
       return moves

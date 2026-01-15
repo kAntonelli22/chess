@@ -1,9 +1,12 @@
 extends Node3D
 class_name Board
 
+## Dimensions of the board
 @export var dimensions: Array[int] = [8, 8]
+## Size of each board cell. Should line up with the cells mesh
 @export var cell_size: Vector3 = Vector3(1, 0.1, 1)
-@export var colors: Array[Color] = [Color("#eca86e"), Color.BLACK]
+## Colors to use for cells and pieces
+@export var colors: Array[Color] = [Color.WHITE, Color.BLACK]
 
 var board_array: Array = []
 var displayed_moves: Array[Cell] = []
@@ -13,14 +16,29 @@ var piece_scene = preload("res://main/piece.tscn")
 func _ready() -> void:
    BoardManager.board = self
    create_board()
-   create_piece(Piece.Rook, Vector3(1, 0, 2),  0)
-   create_piece(Piece.King, Vector3(1, 0, 3),  0)
-   create_piece(Piece.Queen, Vector3(1, 0, 4),  0)
-   create_piece(Piece.Pawn, Vector3(1, 0, 5),  0)
+   #for piece_data in board_layout: #TODO read in json board and piece layouts
+      #create_piece(piece_data["piece"], piece_data["position"], piece_data["team"])
+   create_piece(Piece.Rook, Vector3(0, 0, 0),  0)
+   create_piece(Piece.Knight, Vector3(1, 0, 0),  0)
+   create_piece(Piece.Bishop, Vector3(2, 0, 0),  0)
+   create_piece(Piece.King, Vector3(3, 0, 0),  0)
+   create_piece(Piece.Queen, Vector3(4, 0, 0),  0)
+   create_piece(Piece.Bishop, Vector3(5, 0, 0),  0)
+   create_piece(Piece.Knight, Vector3(6, 0, 0),  0)
+   create_piece(Piece.Rook, Vector3(7, 0, 0),  0)
+   
+   create_piece(Piece.Pawn, Vector3(0, 0, 1),  0)
+   create_piece(Piece.Pawn, Vector3(1, 0, 1),  0)
+   create_piece(Piece.Pawn, Vector3(2, 0, 1),  0)
+   create_piece(Piece.Pawn, Vector3(3, 0, 1),  0)
+   create_piece(Piece.Pawn, Vector3(4, 0, 1),  0)
+   create_piece(Piece.Pawn, Vector3(5, 0, 1),  0)
+   create_piece(Piece.Pawn, Vector3(6, 0, 1),  0)
+   create_piece(Piece.Pawn, Vector3(7, 0, 1),  0)
    #
-   create_piece(Piece.Pawn, Vector3(3, 0, 1),  1)
    create_piece(Piece.Bishop, Vector3(4, 0, 2),  1)
    create_piece(Piece.King, Vector3(3, 0, 4),  1)
+   create_piece(Piece.Queen, Vector3(2, 0, 3),  1)
    create_piece(Piece.Rook, Vector3(3, 0, 6),  1)
 
 func create_board():
@@ -39,6 +57,7 @@ func create_piece(type: GDScript, pos: Vector3, team: int):   # figure out how t
    var piece = piece_scene.instantiate()
    piece.set_script(type)
    piece.position = pos
+   piece.team = team
    piece.color = colors[team]
    add_child(piece)
    #Util.print(["piece placed at ", piece.position])
