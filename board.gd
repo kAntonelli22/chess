@@ -63,7 +63,10 @@ func create_piece(type: GDScript, pos: Vector3, team: int):   # figure out how t
    #Util.print(["piece placed at ", piece.position])
    
 func display_moves(moves: Array[Cell]):
-   for move in displayed_moves: move.toggle_dot()
-   displayed_moves = []
+   clear_moves()
    displayed_moves.append_array(moves)
    for move in displayed_moves: move.toggle_dot()
+
+func clear_moves():
+   for move in displayed_moves: move.toggle_dot()
+   displayed_moves = []

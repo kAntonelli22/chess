@@ -1,6 +1,8 @@
 extends Node3D
 class_name Piece
 
+#TODO find a better way to get valid moves
+
 @onready var debug_label: Label3D = $DebugLabel
 @onready var mesh: MeshInstance3D = $Mesh
 @onready var mesh_material: StandardMaterial3D = mesh.get_active_material(2)
@@ -19,9 +21,11 @@ func _ready() -> void:
 
 func select():
    if !selected:
+      #Util.print(["selected"], name)
       BoardManager.board.display_moves(move_function())
       mesh_material.albedo_color = Global.selection_color
    else:
+      #Util.print(["deselected"], name)
       mesh_material.albedo_color = color
    selected = !selected
 

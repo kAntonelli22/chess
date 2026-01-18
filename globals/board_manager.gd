@@ -20,14 +20,18 @@ func _on_cell_hovered(cell: Cell):
    active_piece = get_piece(cell)
 
 func _on_cell_clicked(cell: Cell):
-   if check_move(selected_piece, cell):
+   var next_piece: Piece = get_piece(cell)
+   if selected_piece != null and check_move(selected_piece, cell):
       move_piece(selected_piece, cell)
+      if next_piece != null: destroy(next_piece)
       select(selected_cell, selected_piece)
+      selected_cell = null
+      selected_piece = null
+      board.clear_moves()
       return
    select(selected_cell, selected_piece)
    selected_cell = cell
-   selected_piece = get_piece(cell)
-   # TODO if cell dot is visible, move piece, if piece is present
+   selected_piece = next_piece
    select(selected_cell, selected_piece)
 
 func _on_piece_hovered(piece: Piece):
@@ -35,13 +39,21 @@ func _on_piece_hovered(piece: Piece):
    active_piece = piece
 
 func _on_piece_clicked(piece: Piece):
+   var next_cell: Cell = get_cell(piece)
+   if selected_piece != null and check_move(selected_piece, get_cell(piece)):
+      move_piece(selected_piece, next_cell)
+      destroy(piece)
+      select(selected_cell, selected_piece)
+      selected_cell = null
+      selected_piece = null
+      board.clear_moves()
+      return
    select(selected_cell, selected_piece)
    selected_cell = get_cell(piece)
    selected_piece = piece
    select(selected_cell, selected_piece)
 
 func select(cell: Cell, piece: Piece):
-   #Util.print(["select called on ", cell, " and ", piece])
    if cell: cell.select()
    if piece: piece.select()
 
@@ -62,7 +74,7 @@ func get_piece(cell: Cell) -> Piece:
 func get_cell_at(pos: Vector3) -> Cell:
    if board.board_array.size() <= pos.x: return null
    if board.board_array[pos.x].size() <= pos.z: return null
-   Util.print(["get cell at pos: ", pos])
+   #Util.print(["get cell at pos: ", pos])
    return board.board_array[pos.x][pos.z]
 
 # moves the position of a piece on the game board
@@ -92,8 +104,11 @@ func get_direction(piece: Piece, origin: Cell, direction: Vector3, max_range: in
       if cell == null: break
       var colliding_piece: Piece = get_piece(cell)
       if colliding_piece != null and colliding_piece.team == piece.team: break
-      Util.print([cell.name])
+      #Util.print([cell.name])
       cells.append(cell)
       
       if get_piece(cell) != null and not piece.custom_move_logic.get("pass_through"): break
    return cells
+
+func destroy(piece: Piece):
+   piece.queue_free()

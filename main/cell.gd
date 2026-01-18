@@ -2,7 +2,7 @@ extends Node3D
 class_name Cell
 
 @onready var tile: CSGBox3D = $Tile
-@onready var dot: CSGCylinder3D = $Dot #TODO work on dot code
+@onready var dot: CSGCylinder3D = $Dot
 @onready var debug_label: Label3D = $DebugLabel
 
 
