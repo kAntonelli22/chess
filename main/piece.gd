@@ -5,29 +5,41 @@ class_name Piece
 
 @onready var debug_label: Label3D = $DebugLabel
 @onready var mesh: MeshInstance3D = $Mesh
-@onready var mesh_material: StandardMaterial3D = mesh.get_active_material(2)
+@onready var mesh_wood: StandardMaterial3D = mesh.get_active_material(2)
+@onready var mesh_ring: StandardMaterial3D
+
 
 var selected: bool = false
 var color: Color
+var ring_color: Color = Color("#211B11FF")
 var team: int
 
 var custom_move_logic: Dictionary[String, bool] = {}
 
 func _ready() -> void:
    name = "Piece " + str(get_tree().get_nodes_in_group("Pieces").size())
-   debug_label.text = name + " " + str(position)
+   debug_label.text = name + " team: " + str(team) + " " + str(position)
    add_to_group("Pieces")
-   mesh_material.albedo_color = color
+   
+   # workaround to set color for each individual mesh material
+   mesh_wood.albedo_color = color
+   mesh_wood = duplicate_mesh(2)
+   mesh_ring = duplicate_mesh(0)
 
 func select():
    if !selected:
       #Util.print(["selected"], name)
       BoardManager.board.display_moves(move_function())
-      mesh_material.albedo_color = Global.selection_color
+      mesh_ring.albedo_color = Global.selection_color
    else:
       #Util.print(["deselected"], name)
-      mesh_material.albedo_color = color
+      mesh_ring.albedo_color = ring_color
    selected = !selected
+
+func duplicate_mesh(surface: int) -> StandardMaterial3D:
+   var active_material: StandardMaterial3D = mesh.get_active_material(surface).duplicate()
+   mesh.set_surface_override_material(surface, active_material)
+   return mesh.get_surface_override_material(surface)
 
 func _on_area_3d_mouse_entered() -> void:
    SignalBus.emit_signal("piece_hovered", self)

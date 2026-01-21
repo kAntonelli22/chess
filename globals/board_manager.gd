@@ -53,6 +53,7 @@ func _on_piece_clicked(piece: Piece):
    selected_piece = piece
    select(selected_cell, selected_piece)
 
+# calls the select function on the provided cell and piece
 func select(cell: Cell, piece: Piece):
    if cell: cell.select()
    if piece: piece.select()
@@ -71,10 +72,10 @@ func get_piece(cell: Cell) -> Piece:
          return piece
    return null
 
+# gets the cell at the provided position
 func get_cell_at(pos: Vector3) -> Cell:
    if board.board_array.size() <= pos.x: return null
    if board.board_array[pos.x].size() <= pos.z: return null
-   #Util.print(["get cell at pos: ", pos])
    return board.board_array[pos.x][pos.z]
 
 # moves the position of a piece on the game board
@@ -92,23 +93,22 @@ func check_move(piece: Piece, destination: Cell) -> bool:
 # gets all unoccupied cells in the provided direction from the origin cell up to the max range
 func get_direction(piece: Piece, origin: Cell, direction: Vector3, max_range: int) -> Array[Cell]:
    var cells: Array[Cell]
-   #Util.print(["start get_direction"])
    var origin_vector: Vector3 = origin.position / board.cell_size
    var vector: Vector3 = origin_vector
    
    for i in range(0, max_range):
       vector += direction
-      #Util.print([vector])
       if vector.abs() != vector: break
       var cell: Cell = get_cell_at(vector)
       if cell == null: break
       var colliding_piece: Piece = get_piece(cell)
       if colliding_piece != null and colliding_piece.team == piece.team: break
-      #Util.print([cell.name])
       cells.append(cell)
       
       if get_piece(cell) != null and not piece.custom_move_logic.get("pass_through"): break
    return cells
 
+# removes the provided piece
 func destroy(piece: Piece):
+   #TODO freeze piece and move it off of the board?
    piece.queue_free()
