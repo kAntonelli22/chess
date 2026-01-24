@@ -16,12 +16,8 @@ func _ready() -> void:
    tile.material.albedo_color = color
 
 func select():
-   if !selected:
-      #Util.print(["selected"], name)
-      tile.material.albedo_color = Global.selection_color
-   else:
-      #Util.print(["deselected"], name)
-      tile.material.albedo_color = color
+   if !selected: tile.material.albedo_color = Global.selection_color
+   else: tile.material.albedo_color = color
    selected = !selected
 
 func toggle_dot():

@@ -20,7 +20,4 @@ vertical_bounds = Array[float]([-0.3, -1.0])
 zoom_bounds = Array[float]([6.0, 10.0])
 
 [node name="Board" parent="." instance=ExtResource("1_37kl0")]
-dimensions = Array[int]([8, 8])
-cell_size = Vector3(1, 0.1, 1)
-board_colors = Array[Color]([Color(1, 1, 1, 1), Color(0, 0, 0, 1)])
 piece_colors = Array[Color]([Color(0.92549, 0.658824, 0.431373, 1), Color(0.227451, 0.160784, 0.105882, 1)])

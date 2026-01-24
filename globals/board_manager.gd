@@ -89,9 +89,11 @@ func move_piece(piece: Piece, destination: Cell) -> void:
    #FIXME move call of destroy function to move function
    piece.position = destination.position
    piece.move()
+   board.next_turn()
 
 # checks if a piece can move to a destination cell
 func check_move(piece: Piece, destination: Cell) -> bool:
+   if board.turn_queue[0].team_number != piece.team: return false
    valid_moves = piece.move_function()
    for cell in valid_moves:
       if destination == cell:

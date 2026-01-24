@@ -28,11 +28,9 @@ func _ready() -> void:
 
 func select():
    if !selected:
-      #Util.print(["selected"], name)
       BoardManager.board.display_moves(move_function())
       mesh_ring.albedo_color = Global.selection_color
    else:
-      #Util.print(["deselected"], name)
       mesh_ring.albedo_color = ring_color
    selected = !selected
 
