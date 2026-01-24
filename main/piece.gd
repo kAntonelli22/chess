@@ -53,23 +53,43 @@ func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: 
       #get_viewport().set_input_as_handled() # not necessary?
       SignalBus.emit_signal("piece_clicked", self)
 
+# called to get all possible moves a piece can make
 func move_function() -> Array[Cell]:
    var moves: Array[Cell] = []
    return moves
 
-# TODO add special and directional moves to pawn
+# called on pieces that have been moved
+func move() -> void: pass
+
+# TODO add promotions to pawns
 
 class Pawn extends Piece:
+   var direction: Vector3 = Vector3(0, 0, 1)
+   var double_move: bool = true
    func _ready() -> void:
       super()
       mesh.mesh = Global.pawn
+      if team == 1: direction = Vector3(0, 0, -1)
 
    func move_function() -> Array[Cell]:
       var moves: Array[Cell] = []
       var current_cell = BoardManager.get_cell(self)
       
-      moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(0, 0, 1), 1))
+      for vector in [position + direction + Vector3(1, 0, 0), position + direction + Vector3(-1, 0, 0)]:
+         var cell: Cell = BoardManager.get_cell_at(vector)
+         if cell != null and BoardManager.get_piece(cell) != null: moves.append(cell)
+      
+      if double_move:  moves.append_array(BoardManager.get_direction(self, current_cell, direction, 2))
+      else: moves.append_array(BoardManager.get_direction(self, current_cell, direction, 1))
+      var first_cell: Cell = BoardManager.get_cell_at(position + direction)
+      if first_cell != null and BoardManager.get_piece(first_cell) != null:
+         moves.remove_at(moves.size() - 1)
+      
       return moves
+   
+   func move() -> void:
+      if double_move: double_move = false
+
 
 class Knight extends Piece:
    func _ready() -> void:
@@ -159,4 +179,6 @@ class King extends Piece:
       moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(1, 0, -1), 1))
       moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, 1), 1))
       moves.append_array(BoardManager.get_direction(self, current_cell, Vector3(-1, 0, -1), 1))
+      
+      #TODO add castling
       return moves

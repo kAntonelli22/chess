@@ -9,6 +9,8 @@ var valid_moves: Array[Cell] = []
 
 var board: Board
 
+#FIXME change board array implementation to be used for move validation
+
 func _ready() -> void:
    SignalBus.connect("cell_hovered", _on_cell_hovered)
    SignalBus.connect("cell_clicked", _on_cell_clicked)
@@ -55,6 +57,7 @@ func _on_piece_clicked(piece: Piece):
 
 # calls the select function on the provided cell and piece
 func select(cell: Cell, piece: Piece):
+   board.clear_moves()
    if cell: cell.select()
    if piece: piece.select()
 
@@ -80,7 +83,12 @@ func get_cell_at(pos: Vector3) -> Cell:
 
 # moves the position of a piece on the game board
 func move_piece(piece: Piece, destination: Cell) -> void:
+   var move = Move.new(piece, piece.position, destination.position)
+   board.move_history.append(move)
+   #print(board.move_history)
+   #FIXME move call of destroy function to move function
    piece.position = destination.position
+   piece.move()
 
 # checks if a piece can move to a destination cell
 func check_move(piece: Piece, destination: Cell) -> bool:
@@ -103,6 +111,7 @@ func get_direction(piece: Piece, origin: Cell, direction: Vector3, max_range: in
       if cell == null: break
       var colliding_piece: Piece = get_piece(cell)
       if colliding_piece != null and colliding_piece.team == piece.team: break
+      #TODO check for king in check
       cells.append(cell)
       
       if get_piece(cell) != null and not piece.custom_move_logic.get("pass_through"): break

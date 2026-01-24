@@ -41,4 +41,4 @@ func _process(delta: float) -> void:
       min(vertical_bounds[0], vertical_bounds[1]),
       max(vertical_bounds[0], vertical_bounds[1])
    )
-   debug_label.text = "Camera: rotation: " + str(rotation) + " zoom: " + str(position.z)
+   debug_label.text = "Camera: rotation: " + str(rotation) + " zoom: " + str(camera.position.z)
